@@ -1,0 +1,377 @@
+{
+  "type": "vector.function",
+  "description": "Ranks candidate software libraries by documentation quality and learning curve. Comparatively evaluates getting started experience, API reference completeness, conceptual guides, examples, migration documentation, community resources, searchability, and learning curve proportionality. Returns a probability distribution where higher scores indicate superior documentation and easier learning curves for the given project context.",
+  "input_schema": {
+    "type": "object",
+    "description": "Input for ranking libraries by documentation quality and learning curve",
+    "properties": {
+      "context": {
+        "type": "string",
+        "description": "Description of project context including team experience, timeline, domain, etc."
+      },
+      "items": {
+        "type": "array",
+        "description": "Array of candidate libraries (text, image, video, or composite)",
+        "minItems": 2,
+        "items": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "image"
+            },
+            {
+              "type": "video"
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "context",
+      "items"
+    ]
+  },
+  "input_maps": [
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    },
+    {
+      "$starlark": "input['items']"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "map": 0,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Comprehensive evaluation: Getting started, API reference, conceptual guides, examples, migration docs, community, searchability, learning curve."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General purpose') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 1,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate getting started experience."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 2,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate API reference completeness."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 3,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate examples and recipes quality."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate community resources."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 5,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate learning curve proportionality."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 6,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate migration guides and stability."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "map": 7,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate searchability and error messages."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "[{'type': 'text', 'text': 'Project: ' + input.get('context', 'General') + '\\n\\nLibrary:\\n'}] + ([{'type': 'text', 'text': map}] if type(map) == 'string' else ([map] if type(map) == 'dict' else [{'type': 'text', 'text': p} if type(p) == 'string' else p for p in map]))"
+          }
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "POOR"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "EXCELLENT"
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 0.5 for s in scores])([o['scores'][1] for o in output])"
+      }
+    }
+  ],
+  "output_length": {
+    "$starlark": "len(input.get('items', []))"
+  },
+  "input_split": {
+    "$starlark": "[{'context': input.get('context', ''), 'items': [item]} for item in input.get('items', [])]"
+  },
+  "input_merge": {
+    "$starlark": "{'context': input[0].get('context', '') if len(input) > 0 else '', 'items': [sub['items'][0] for sub in input]}"
+  }
+}
